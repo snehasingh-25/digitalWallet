@@ -114,7 +114,7 @@ const updateBodySchema=z.object({
     lastName:z.string().optional()
 })
 
-router.put("/", authMiddleware,async(req,res)=>{
+router.put("/profile", authMiddleware,async(req,res)=>{
     const parsedData=updateBodySchema.safeParse(req.body);
     if(!parsedData.success){
         return res.status(401).json({
@@ -122,8 +122,10 @@ router.put("/", authMiddleware,async(req,res)=>{
         })
     }
 
-    await UserModel.UpdateOne(req.body,{
-        id:req.userId
+    await UserModel.updateOne({
+        _id:req.userId
+    },{
+        $set:req.body
     })
 
     res.json({
@@ -131,7 +133,21 @@ router.put("/", authMiddleware,async(req,res)=>{
     })
 })
 
-router.get('/bulk',async (req,res)=>{
+router.get('/profile',authMiddleware, async(req,res)=>{
+    const user=await UserModel.findById(req.userId);
+    if(!user){
+        return res.status(404).json({
+            message:"User not found"
+        })
+    }
+    res.json({
+        firstName:user.firstName,
+        lastName:user.lastName,
+        email:user.email
+    })
+})
+
+router.get('/bulk',authMiddleware, async (req,res)=>{
     const filter=req.query.filter || "";
     const users=await UserModel.find({
         $or:[

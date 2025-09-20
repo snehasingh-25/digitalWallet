@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+    --color-background: #CAEDF7;
+    --color-surface: #FFFFFF;
+    --color-primary: #000000;
+    --color-secondary: #444444;
+    --color-text-primary: #000000;
+
+    --font-inter: "Inter", sans-serif;
+    --font-weight-regular: 400;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --color-onahau-50: #eefafd;
+    --color-onahau-100: #caedf7;
+    --color-onahau-200: #afe2f2;
+    --color-onahau-300: #78cce8;
+    --color-onahau-400: #3aadd6;
+    --color-onahau-500: #1e8fbc;
+    --color-onahau-600: #1c739e;
+    --color-onahau-700: #1d5d81;
+    --color-onahau-800: #204e6a;
+    --color-onahau-900: #1f425a;
+    --color-onahau-950: #0f2a3d;
+}
+
+body {
+    @apply font-inter bg-background text-text-primary font-normal;
+}
